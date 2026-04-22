@@ -1,0 +1,904 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0,viewport-fit=cover"/>
+<meta name="mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="theme-color" content="#6e0e4e"/>
+<title>Wilson &amp; Ashley — Our Story</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+<div id="hearts-canvas"></div>
+
+<!-- ENVELOPE -->
+<div id="env-screen">
+  <div class="env-glow-bg"></div>
+  <div class="env-particles" id="envParticles"></div>
+  <div class="env-wrap">
+    <p class="env-top-text">✦ a letter just for you ✦</p>
+    <div class="env-box" id="envBox">
+      <div class="env-shine" id="envShine"></div>
+      <div class="env-main">
+        <div class="env-back"></div>
+        <div class="env-side-left"></div>
+        <div class="env-side-right"></div>
+        <div class="env-bottom-fold"></div>
+        <div class="env-letter" id="envLetter">
+          <div class="el-lines"></div>
+          <span class="el-hearts">♡ ♡ ♡</span>
+          <p>to: ashley</p>
+        </div>
+        <div class="env-flap" id="envFlap"></div>
+        <div class="env-seal"><div class="seal-ring"></div><div class="seal-inner">♡</div></div>
+      </div>
+    </div>
+    <div class="env-label">
+      <h2>Wilson <span class="env-amp">&amp;</span> Ashley</h2>
+      <p class="env-tap-hint">— tap to open —</p>
+    </div>
+  </div>
+</div>
+
+<!-- YES/NO GATE -->
+<div id="yn-modal">
+  <div class="yn-bg" onclick="declineGate()"></div>
+  <div class="yn-card">
+    <div class="yn-ribbon">last chapter</div>
+    <div class="yn-icon-big">🌸</div>
+    <h2>Are you ready?</h2>
+    <p>The last page holds something<br>very special for you, love.</p>
+    <div class="yn-actions">
+      <button class="yn-yes" onclick="acceptGate()"><span>💜</span> Yes, I'm ready!</button>
+      <button class="yn-no"  onclick="declineGate()"><span>🙈</span> Give me a sec…</button>
+    </div>
+    <div class="yn-sparkles-row"><span>✦</span><span>✦</span><span>✦</span></div>
+  </div>
+</div>
+
+<!-- MAIN APP -->
+<div id="app">
+  <header class="hero">
+    <div class="hero-bg-overlay"></div>
+    <div class="hero-eyebrow">our love story</div>
+    <h1>Wilson<em>&amp;</em><span>Ashley</span></h1>
+    <p class="hero-sub">✦ every moment with you is my favourite ✦</p>
+    <div class="hero-scroll">scroll to begin ↓</div>
+    <div class="hero-deco">❀</div>
+  </header>
+
+  <!-- ACTION BAR -->
+  <div class="action-bar">
+    <button class="ab-btn ab-letter"   onclick="openVideoModal()"><span>🎬</span> Our Story</button>
+    <button class="ab-btn ab-music"    onclick="toggleMusic()"><span id="musicIcon">🎵</span><span id="musicLabel">Play Song</span></button>
+    <button class="ab-btn ab-surprise" onclick="showSurprise()"><span>🎁</span> Surprise</button>
+    <button class="ab-btn ab-memories" onclick="openMemories()"><span>💌</span> Memories</button>
+  </div>
+
+  <div class="stage">
+
+    <!-- PAGE 1 -->
+    <section class="pg" id="pg-1">
+      <div class="ch-badge"><span>Chapter 01</span></div>
+      <div class="card-stack">
+
+        <div class="sc sc-l" onclick="revealCard(this)">
+          <div class="sc-img"><img src="pics/firstpic.jpeg" alt="First Picture"></div>
+          <div class="sc-body">
+            <div class="sc-tag"><h2>FIRST PIC NATIN</h2></div>
+            <div class="sc-body-content">
+              <div class="sc-ico">📸</div>
+              <div class="sc-date">October 3, 2023</div>
+              <h3>First Picture</h3>
+              <p>Tanda mo ba 'to baby? Nung nanood ka ng laban namin, hindi ko inaasahan kasi hindi pa naman tayo close noon. Malayo ka pa naman pero masaya ako kasi may taong sumusuporta sa akin. Wala akong ibang kakilala noon para suportahan ako salamat baby, palagi.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="sc sc-r" onclick="revealCard(this)">
+          <div class="sc-img"><img src="pics/barbie.jpeg" alt="Barbie and Prince Vampire"></div>
+          <div class="sc-body">
+            <div class="sc-tag"><h2>Barbie and Prince Vampire</h2></div>
+            <div class="sc-body-content">
+              <div class="sc-ico">🎀</div>
+              <div class="sc-date">December 3, 2023</div>
+              <h3>National Reading Month</h3>
+              <p>Ito yung time na medyo close na tayo. Pero sobrang red flag ko pa noon hindi ko pinapahalagahan lahat ng mayroon ako, lahat ng ginagawa mo para sa akin. Pasensya na baby, pero mahal na mahal kita sobra pa sa sobra. I love you.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="sc sc-l" onclick="revealCard(this)">
+          <div class="sc-img"><img src="pics/shsng.jpeg" alt="SHS Night"></div>
+          <div class="sc-body">
+            <div class="sc-tag"><h2>SHS Night</h2></div>
+            <div class="sc-body-content">
+              <div class="sc-ico">🌙</div>
+              <div class="sc-date">December 9, 2023</div>
+              <h3>Last Photo of 2023</h3>
+              <p>Ito na ata ang huling picture natin noon. Pagkatapos nito ay Christmas break, nagaway tayo, nagiwasan, binati kita ng Happy New Year pero hindi ka sumagot dahil galit ka pa. Pero nang bumalik ang pasukan, natawa ka na ulit okay na tayo. Hehe.</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- PAGE 2 -->
+    <section class="pg" id="pg-2">
+      <div class="ch-badge"><span>Chapter 02</span></div>
+      <div class="card-stack">
+
+        <div class="sc sc-r" onclick="revealCard(this)">
+          <div class="sc-img"><img src="pics/mint.jpeg" alt="Half Day"></div>
+          <div class="sc-body">
+            <div class="sc-tag"><h2>Half Day</h2></div>
+            <div class="sc-body-content">
+              <div class="sc-ico">🛵</div>
+              <div class="sc-date">2024</div>
+              <h3>Putik</h3>
+              <p>Baby, tanda mo ba 'to? Nung sinundo kita sa inyo, natanggal ang tambutso natin tapos natalsikan kita ng putik. Kahit sabihin mong hindi ka tampo kitang-kita ko sa mga mata mo. Hindi ka makakapagtago sa akin. Kilala kita nang husto. Sorry ulit :)</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="sc sc-l" onclick="revealCard(this)">
+          <div class="sc-img"><img src="pics/ngiti.jpeg" alt="Kwentuhan"></div>
+          <div class="sc-body">
+            <div class="sc-tag"><h2>Kwentuhan</h2></div>
+            <div class="sc-body-content">
+              <div class="sc-ico">😄</div>
+              <div class="sc-date">2024</div>
+              <h3>Chismis</h3>
+              <p>Hindi ko na sure kung ano ang pinapakinggan natin dito pero palagi naman tayong nagkukwentuhan at nagchichismisan HAHAHA Nalimutan ko na kung ano 'yan pero super close na tayo noon. Debate rin ata 'yang time na 'yan.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="sc sc-r" onclick="revealCard(this)">
+          <div class="sc-img"><img src="pics/debate.jpeg" alt="Debate Partner"></div>
+          <div class="sc-body">
+            <div class="sc-tag"><h2>Partner</h2></div>
+            <div class="sc-body-content">
+              <div class="sc-ico">🏆</div>
+              <div class="sc-date">2024</div>
+              <h3>Debate</h3>
+              <p>Eto baby yung time na pinasali mo ako sa debate kahit hindi naman ako magaling. Sumali ako kasi uto-uto ako basta kasama kita sa lahat. Proud ako sayo palagi dalawang award mo doon Best Debater at 2nd place tayo.</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- PAGE 3 -->
+    <section class="pg" id="pg-3">
+      <div class="ch-badge"><span>Chapter 03</span></div>
+      <div class="card-stack">
+
+        <div class="sc sc-l" onclick="revealCard(this)">
+          <div class="sc-img"><img src="pics/sp.jpeg" alt="Shared Post"></div>
+          <div class="sc-body">
+            <div class="sc-tag"><h2>Shared Post</h2></div>
+            <div class="sc-body-content">
+              <div class="sc-ico">😳</div>
+              <div class="sc-date">August, 2023</div>
+              <h3>Wrong Comment</h3>
+              <p>Eto yung time na nag-uusap na tayo pero namali ako ng comment. Akala ko ikaw yung cinommentan ko kasi Andrade e Hays. At ambilis mo pa nakita. Kainis talaga HAHAHA.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="sc sc-r" onclick="revealCard(this)">
+          <div class="sc-img"><img src="pics/holdinghands.jpg" alt="Holding Hands"></div>
+          <div class="sc-body">
+            <div class="sc-tag"><h2>Holding Hands</h2></div>
+            <div class="sc-body-content">
+              <div class="sc-ico">🌸</div>
+              <div class="sc-date">December, 2023</div>
+              <h3>Stay</h3>
+              <p>Hindi ko alam kung bakit mo hawak 'yan pero kinikilig ako. Katulad ng paghawak mo sakin habang buhay kitang sasamahan sa pagharap sa mga problema. Mahal na mahal kita. Nagkakamali man ako, kahit kailan hindi kita pababayaan. Kapag kailangan mo ako, nandito palagi ako hinding-hindi kita tatalikuran.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="sc sc-l" onclick="revealCard(this)">
+          <div class="sc-img"><img src="pics/nails.jpeg" alt="Nails"></div>
+          <div class="sc-body">
+            <div class="sc-tag"><h2>Nails</h2></div>
+            <div class="sc-body-content">
+              <div class="sc-ico">💅</div>
+              <div class="sc-date">2023</div>
+              <h3>I take care of you.</h3>
+              <p>Nakidutdot ako kahit hindi naman ako marunong pero kagaya ng sinabi ko sayo kanina, handa akong gawin ang lahat para mapagsilbihan ka, baby princess kita forever. I love you.</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- PAGE 4 -->
+    <section class="pg" id="pg-4">
+      <div class="ch-badge"><span>Chapter 04</span></div>
+      <div class="card-stack">
+
+        <div class="sc sc-r" onclick="revealCard(this)">
+          <div class="sc-img"><img src="pics/school.jpg" alt="Sweet Moments"></div>
+          <div class="sc-body">
+            <div class="sc-tag"><h2>Sweet Moments</h2></div>
+            <div class="sc-body-content">
+              <div class="sc-ico">💗</div>
+              <div class="sc-date">2023</div>
+              <h3>Hold On to Me</h3>
+              <p>May mas nakakakilig pa pala. Mahal na mahal kita baby sana palagi kang nasa tabi ko. Ikaw ang kakampi ko palagi sa lahat ng umaapi at hindi naniniwala sa akin. Sana palagi mo akong yakapin at hagkan. Mahal na mahal kita.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="sc sc-l" onclick="revealCard(this)">
+          <div class="sc-img"><img src="pics/flower5.jpeg" alt="First Flower"></div>
+          <div class="sc-body">
+            <div class="sc-tag"><h2>First Flower</h2></div>
+            <div class="sc-body-content">
+              <div class="sc-ico">🌹</div>
+              <div class="sc-date">December 4, 2023</div>
+              <h3>First time, but definitely not the last</h3>
+              <p>Ito ang unang bulaklak na natanggap mo mula sa akin. Walang espesyal na okasyon wala lang, deserve mo talaga ng mga bulaklak. Kahit pangit ang pagkagawa ko, pinaghirapan ko 'yan at binalot ng pagmamahal. Sobra kitang mahal. Hindi ito ang huli marami pa ang paparating. I love you.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="sc sc-r" onclick="revealCard(this)">
+          <div class="sc-img"><img src="pics/flower.jpeg" alt="Devoted"></div>
+          <div class="sc-body">
+            <div class="sc-tag"><h2>Devoted</h2></div>
+            <div class="sc-body-content">
+              <div class="sc-ico">🌷</div>
+              <div class="sc-date">December 4, 2023</div>
+              <h3>I'll be the Greatest Fan of your Life</h3>
+              <p>Baby, nandito palagi ako. Palagi akong masaya sa bawat tagumpay na natanggap mo. Proud ako sa iyo may parangal ka man o wala, asahan mong nandoon ako sa paligid mo, nanonood, at ipagsisigawan ko sa buong mundo kung gaano ako ka-proud sa iyo at kung gaano kita kamahal.</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- PAGE 5 -->
+    <section class="pg" id="pg-5">
+      <div class="ch-badge"><span>Chapter 05</span></div>
+      <div class="card-stack">
+
+        <div class="sc sc-l" onclick="revealCard(this)">
+          <div class="sc-img"><img src="pics/sintas.jpeg" alt="Sintas"></div>
+          <div class="sc-body">
+            <div class="sc-tag"><h2>Sintas</h2></div>
+            <div class="sc-body-content">
+              <div class="sc-ico">🎀</div>
+              <div class="sc-date">July 26, 2024</div>
+              <h3>Tied Together</h3>
+              <p>Masaya akong tingnan ang litratong ito, baby. Palagi nitong pinapaalaala sa akin na hindi kita maaaring pabayaan. Palagi kitang paglilingkuran hanggang sa huling hininga ko. Ipinapangako ko na magiging mabuting partner at asawa ako sa future. Nagkakamali man ako, pinagsisisihan ko lahat at ibabawi ko sa iyo ng triple. Mahal na mahal kita.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="sc sc-r" onclick="revealCard(this)">
+          <div class="sc-img"><img src="pics/lobo.jpeg" alt="Lobo"></div>
+          <div class="sc-body">
+            <div class="sc-tag"><h2>Lobo</h2></div>
+            <div class="sc-body-content">
+              <div class="sc-ico">🎈</div>
+              <div class="sc-date">November 25, 2024</div>
+              <h3>Let Life Go</h3>
+              <p>Ang ganda, 'no? Baby, katulad ng mga lobo na 'yan ipinapangako ko na sabay tayong aangat. Tayo ang magkasama sa hirap at saya ng buhay. Sa tuwing walang wala ka, nandito ako at ganoon din ikaw sa akin. Sabay nating tutuparin ang mga pangarap natin. Palagi akong naka-agapay sa 'yo. Mahal kita.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="sc sc-l" onclick="revealCard(this)">
+          <div class="sc-img"><img src="pics/tatay.png" alt="Tatay"></div>
+          <div class="sc-body">
+            <div class="sc-tag"><h2>Tatay</h2></div>
+            <div class="sc-body-content">
+              <div class="sc-ico">🤲</div>
+              <div class="sc-date">August 12, 2024</div>
+              <h3>A Promise I'll Keep Forever</h3>
+              <p>Eto yung unang mano ko kay Tatay sa school. Salamat baby kasi palagi akong welcome sa inyong bahay. Nararamdaman ko ang pagmamahal ng isang tatay kahit hindi niya ako kadugo. Salamat kasi laging handang tumulong sa atin si Tatay. Tutuparin ko ang pangako ko sa kanya hindi kita pababayaan at aalagaan kita habang ako'y nabubuhay. Mahal kita palagi.</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- PAGE 6 -->
+    <section class="pg" id="pg-6">
+      <div class="ch-badge"><span>Chapter 06</span></div>
+      <div class="card-stack">
+
+        <div class="sc sc-r" onclick="revealCard(this)">
+          <div class="sc-img"><img src="pics/barong.jpeg" alt="Baro't Saya"></div>
+          <div class="sc-body">
+            <div class="sc-tag"><h2>Baro't Saya</h2></div>
+            <div class="sc-body-content">
+              <div class="sc-ico">🌸</div>
+              <div class="sc-date">September 27, 2024</div>
+              <h3>Timeless Filipina</h3>
+              <p>Nakapagkuha rin tayo ng picture, baby. Yung una kasing naka-barong at saya tayo ay hindi tayo nakapag pa picture nung una hindi ko alam kung bakit. Masaya akong kasama ka sa lahat ng events.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="sc sc-l" onclick="revealCard(this)">
+          <div class="sc-img"><img src="pics/firsligaw.jpg" alt="Ligaw"></div>
+          <div class="sc-body">
+            <div class="sc-tag"><h2>Ligaw</h2></div>
+            <div class="sc-body-content">
+              <div class="sc-ico">🌹</div>
+              <div class="sc-date">May 20, 2024</div>
+              <h3>Pursuing You</h3>
+              <p>Hinamon mo ako dito na papayagan mo ako manligaw kung masasabi ko kay Tatay. Hindi ako nag-alinlangan gusto kita, gusto kitang i-pursue. Kahit ayaw mo noon kasi hindi ka pa okay, wala kang magagawa mahal kita at gagawin ko ang lahat para sa iyo.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="sc sc-r" onclick="revealCard(this)">
+          <div class="sc-img"><img src="pics/night.jpeg" alt="2nd SHS Night"></div>
+          <div class="sc-body">
+            <div class="sc-tag"><h2>2nd SHS Night</h2></div>
+            <div class="sc-body-content">
+              <div class="sc-ico">🌃</div>
+              <div class="sc-date">December 3, 2024</div>
+              <h3>A Night to Remember</h3>
+              <p>Tanda mo 'to baby? Umuwi tayo sa amin, naligo ka, pinakain ka ni Lola, tapos bumalik na tayo sa school. Hehe. Isa ito sa mga gabing hindi ko malilimutan kasama ka.</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- PAGE 7 -->
+    <section class="pg" id="pg-7">
+      <div class="ch-badge"><span>Chapter 07</span></div>
+      <div class="card-stack">
+
+        <div class="sc sc-l" onclick="revealCard(this)">
+          <div class="sc-img"><img src="pics/medal.jpeg" alt="Medal"></div>
+          <div class="sc-body">
+            <div class="sc-tag"><h2>Medal</h2></div>
+            <div class="sc-body-content">
+              <div class="sc-ico">🥇</div>
+              <div class="sc-date">April, 2024</div>
+              <h3>Supportive Partner</h3>
+              <p>Salamat baby sa pagiging supportive na partner sa lahat ng gusto ko na nakakabuti sa akin. Super supportive ka palagi. Salamat kasi kahit kailan hindi ko naramdamang mag-isa ako kapag kasama kita. Mahal na mahal kita.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="sc sc-r" onclick="revealCard(this)">
+          <div class="sc-img"><img src="pics/medalus.jpeg" alt="Award"></div>
+          <div class="sc-body">
+            <div class="sc-tag"><h2>Award</h2></div>
+            <div class="sc-body-content">
+              <div class="sc-ico">🏅</div>
+              <div class="sc-date">May 20, 2024</div>
+              <h3>Built Together</h3>
+              <p>Recognition natin sa G11. Sobra akong proud sa ating dalawa hindi nakaka-apekto sa pag-aaral natin ang relasyong binubuo natin, nakakatulong pa nga. Sobra akong proud sa iyo baby ko! Ito rin yung time na binigyan kita ng necklace deserve mo talaga 'yan.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="sc sc-l" onclick="revealCard(this)">
+          <div class="sc-img"><img src="pics/iyak.jpeg" alt="Challenges"></div>
+          <div class="sc-body">
+            <div class="sc-tag"><h2>Challenges</h2></div>
+            <div class="sc-body-content">
+              <div class="sc-ico">🌧️</div>
+              <div class="sc-date">March 16, 2024</div>
+              <h3>Built by Challenges</h3>
+              <p>Naniniwala ako na lahat ng relasyon ay dumadating sa punto na maraming pinagdadaanan. Pero hindi ibig sabihin nito na kailangan nating sumuko. Ang isang magandang solusyon ay ang harapin ito ang mga pagsubok na 'yon ang magpapatibay sa atin. Gawing aralin ang mga pagkakamali. Huwag tingnan nang negatibo. Mahal kita.</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- PAGE 8 -->
+    <section class="pg" id="pg-8">
+      <div class="ch-badge"><span>Chapter 08</span></div>
+      <div class="card-stack">
+
+        <div class="sc sc-r" onclick="revealCard(this)">
+          <div class="sc-img"><img src="pics/housedate.jpg" alt="Date at Home"></div>
+          <div class="sc-body">
+            <div class="sc-tag"><h2>Date at Home</h2></div>
+            <div class="sc-body-content">
+              <div class="sc-ico">🏠</div>
+              <div class="sc-date">January 26, 2025</div>
+              <h3>Our Little Home Date</h3>
+              <p>Walang makakapigil sa ating dalawa, baby gagawa tayo ng paraan sa lahat ng bagay. Ang larawang ito ang patunay na hindi natin kailangan gumastos ng malaki para masaya. Sapat na ang kasama kita sa lahat mahirap man o madali.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="sc sc-l" onclick="revealCard(this)">
+          <div class="sc-img"><img src="pics/formal.jpg" alt="Formal Attire"></div>
+          <div class="sc-body">
+            <div class="sc-tag"><h2>Formal Attire</h2></div>
+            <div class="sc-body-content">
+              <div class="sc-ico">✨</div>
+              <div class="sc-date">December 7, 2024</div>
+              <h3>Best Night</h3>
+              <p>Isa sa pinaka-masayang alaala kasama ka ang gabing ito, baby. Ito ang unang pagkakataon na nag-suot tayo ng formal attire at nagkakuha ng litrato. Sobra kitang mahal, baby ko.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="sc sc-r" onclick="revealCard(this)">
+          <div class="sc-img"><img src="pics/goku1.jpeg" alt="Book Character Day"></div>
+          <div class="sc-body">
+            <div class="sc-tag"><h2>2nd Book Character</h2></div>
+            <div class="sc-body-content">
+              <div class="sc-ico">🐉</div>
+              <div class="sc-date">November 21, 2024</div>
+              <h3>Goku and Diwata</h3>
+              <p>Sorry baby, hindi ko kilala ang cinosplay mo hindi ko sure kung si Maria Makiling ba HAHHAHA. Eto yung time na nag-order pa ako ng Goku costume at nanalo pa ng dalawang award HAHAHA. I love you.</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- PAGE 9 -->
+    <section class="pg" id="pg-9">
+      <div class="ch-badge"><span>Chapter 09</span></div>
+      <div class="card-stack">
+
+        <div class="sc sc-l" onclick="revealCard(this)">
+          <div class="sc-img"><img src="pics/pio.jpeg" alt="Padre Pio"></div>
+          <div class="sc-body">
+            <div class="sc-tag"><h2>Padre Pio</h2></div>
+            <div class="sc-body-content">
+              <div class="sc-ico">🛵</div>
+              <div class="sc-date">December 1, 2025</div>
+              <h3>First Long Ride</h3>
+              <p>First long ride natin, baby! Robinson papunta sa Padre Pio sa Batangas. Ang saya uulitin natin 'yan mag-iipon lang ako. I love you.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="sc sc-r" onclick="revealCard(this)">
+          <div class="sc-img"><img src="pics/batpic4.jpg" alt="Taal Lake"></div>
+          <div class="sc-body">
+            <div class="sc-tag"><h2>Taal Lake</h2></div>
+            <div class="sc-body-content">
+              <div class="sc-ico">🌊</div>
+              <div class="sc-date">February 15, 2026</div>
+              <h3>Second Long Ride</h3>
+              <p>Eto baby isa sa pinaka-malayo nating napuntahan. Sa Taal Lake sa Batangas, malapit kina Ate Nicole. Palagi tayong maggagala intay-intay lang tayo, baby.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="sc sc-l" onclick="revealCard(this)">
+          <div class="sc-img"><img src="pics/18bday.jpg" alt="18th Birthday"></div>
+          <div class="sc-body">
+            <div class="sc-tag"><h2>18th Birthday</h2></div>
+            <div class="sc-body-content">
+              <div class="sc-ico">🎂</div>
+              <div class="sc-date">May 1, 2025</div>
+              <h3>Sweet 18</h3>
+              <p>Baby, kahit nagaaway tayo noon, hindi ko hahayaan na walang mangyari sa kaarawan mo. Tandaan mo habang buhay ako, palagi kang mageexpect ng malaki tuwing birthday mo. I love you.</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- PAGE 10 — FINAL PASABOG -->
+    <section class="pg pg-final" id="pg-10">
+      <div class="final-stars-bg" id="finalStars"></div>
+      <div class="final-confetti" id="finalConfetti"></div>
+      <div class="ch-badge ch-badge-special"><span>✦ Para sa Iyo, Palagi ✦</span></div>
+
+      <div class="bday-hero">
+        <div class="bday-card-big">
+          <div class="bday-img-wrap">
+            <img src="pics/18bday.jpg" alt="Happy Birthday Ashley">
+            <div class="bday-overlay-glow"></div>
+            <div class="bday-badge-top">🎂 Happy Birthday, Ashley!</div>
+            <div class="bday-floaties">
+              <span style="--d:0s;--px:8%;--py:14%">🌸</span>
+              <span style="--d:.4s;--px:80%;--py:10%">✨</span>
+              <span style="--d:.9s;--px:6%;--py:72%">💜</span>
+              <span style="--d:1.4s;--px:78%;--py:68%">🌷</span>
+              <span style="--d:.6s;--px:44%;--py:8%">🎀</span>
+            </div>
+          </div>
+          <div class="bday-text">
+            <div class="bday-eyebrow">✦ with all my heart ✦</div>
+            <h2>Happy Birthday,<br><em>My Love</em></h2>
+            <p>Every chapter of our story leads here and I wouldn't change a single page. You are my favorite person, my safe place, my everything. I love you, baby. 💜</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- FINAL MEMORY GRID -->
+      <div class="final-memories">
+        <div class="fm-heading">More of Us ✦</div>
+        <div class="fm-grid">
+
+          <div class="fm-card fm-card-tall">
+            <div class="fm-img"><img src="pics/pink1.jpeg" alt="Pink"></div>
+            <div class="fm-body">
+              <div class="fm-ico">🌹</div>
+              <div class="fm-date">December 7, 2024</div>
+              <h4>Pink</h4>
+              <p>Hello baby, Happy 19th Birthday! Mahal na mahal kita mula simula hanggang ngayon. Tingnan mo ang picture na to isa ito sa patunay kung gaano tayo kasaya, at saksi ang lahat doon. Sana hindi ka magbago dahil mahal kita bilang ikaw kilala kita nang husto. Mahal na mahal kita.</p>
+            </div>
+          </div>
+
+          <div class="fm-card">
+            <div class="fm-img"><img src="pics/flower5.jpeg" alt="A Promise"></div>
+            <div class="fm-body">
+              <div class="fm-ico">🌟</div>
+              <div class="fm-date">December 4, 2023</div>
+              <h4>A Promise</h4>
+              <p>Hindi man ako mayaman, baby handa akong gawin ang lahat para maramdaman mo kung gaano ka kaspecial. Gagawa ako ng paraan na hindi gagastos ng malaki para matuwa ka. Gagawa ako ng sariling diskarte para mapasaya ka dahil alam ko na ang effort ay hindi mababayaran ng anuman. Mahal kita.</p>
+            </div>
+          </div>
+
+     <div class="fm-card fm-card-centered">
+  <div class="fm-img"><img src="pics/18bdayyy.jpg" alt="The Best Day"></div>
+            <div class="fm-body">
+              <div class="fm-ico">💫</div>
+              <div class="fm-date">May 1, 2025</div>
+              <h4>The Best Day</h4>
+              <p>Ikatlong kaarawan mo na baby na nandito ako. Mahal kita sa paraang kaya kong ibigay sa iyo. Ang korona na yan sumisimbolo sa iyong pagiging princess ikaw ang aking baby princess, at sinuman man ang umaapi o humusga sa iyo, ako ang haharap. Huwag kang matakot sa mundong mapanghusga ipakita mo palagi kung sino ka. Hanggang buhay, may taong palaging magpapaalaala sa iyo kung gaano ka ka-espesyal.</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- LETTER -->
+      <div class="letter-section">
+        <div class="ls-head">
+          <div class="ls-eyebrow">✦ a letter for you ✦</div>
+          <h2>From my heart to yours</h2>
+          <div class="ls-divider"><span class="ls-line"></span><span class="ls-diamond">❀</span><span class="ls-line"></span></div>
+        </div>
+        <div class="letter-outer">
+          <div class="lo-flap"></div>
+          <div class="letter-paper">
+            <div class="lp-watermark">W&A</div><div class="lp-ruled"></div>
+            <div class="lp-corner lp-tl"> </div><div class="lp-corner lp-tr">❀</div>
+            <div class="lp-corner lp-bl">❀</div><div class="lp-corner lp-br">❀</div>
+            <span class="lp-dear">My dearest Ashley,</span>
+            <div class="lp-body">Happy Birthday, Baby.
+
+Hello baby, gusto ko lang sabihin sayo na mahal na mahal kita. Hindi man ako magaling sa words palagi naman akong mag ttry para maibigay sayo to dahil isa to sa mga love language mo. Pasensya na baby kung hindi ako makakapunta ngayon sana tanggapin mo lahat ng efforts ko para sayo. At sana baby balang araw mapatawad mo ako. Alam kong marami akong pagkakamali at pagkukulang pero baby hindi magbabago na mahal na mahal kita ikaw ang gusto kong makasama habang buhay. Sana sa isang pagkakataon ay bumalik ka at ayusin natin. Baby pasensya ka na sa mga times na hindi na kita ma ilabas. Hindi na kita maaya dahil wala tayong motor. Alam mo naman kasi na ayokong gagastos ka para sakin. Pasensya na baby ito lang yung mga bagay na kaya kong ibigay sana ma appreciate mo hindi lang days ko to ginawa baby. Sana palagi kang proud sakin baby. Hayaan mo baby kung wala na talaga at hindi ka na babalik. Ipinapangako ko na sa susunod na babaeng mamahalin ko ay hindi ko na sasaktan at wala ng babaeng masasaktan pa. Aayusin ko sarili ko baby hindi lang para sayo kundi para sa sarili ko. Ang wish ko lang ay sana makatagpo ka ng lalaking rerespetuhin ka sa lahat ng bagay, susuportahan ka at ma respeto kina tatay. Ikaw na lang din mag sabi ng dahilan kina tatay kung bakit ako wala. Wag ka mag alala masaya ako para sayo baby. Mahal kita palagi.
+            </div>
+            <div class="lp-sign"><span>With all my love,</span><strong>Wilson 💗</strong></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- EPIC ENDING -->
+      <div class="final-ending">
+        <div class="fe-hearts">
+          <span class="fe-h fe-h1">💗</span>
+          <span class="fe-h fe-h2">💜</span>
+          <span class="fe-h fe-h3">💗</span>
+        </div>
+        <h2>Here's to forever, Ashley</h2>
+        <p class="fe-quote">"In all the world, there is no heart for me like yours.<br>In all the world, there is no love for you <span>like mine.</span>"</p>
+        <p class="fe-sub">Made with love by Wilson &nbsp;·&nbsp; Swear It Again — Westlife</p>
+        <div class="fe-divider"></div>
+        <div class="fe-stars-ring"><span>✦</span><span>❀</span><span>✦</span><span>❀</span><span>✦</span><span>❀</span><span>✦</span></div>
+        <div class="fe-badge">💗 &nbsp;<strong>Wilson &amp; Ashley</strong>&nbsp; 💜</div>
+        <p class="fe-closing">every chapter of our story has been beautiful —<br>i can't wait to write the rest with you.</p>
+      </div>
+    </section>
+
+    <nav class="pager">
+      <button class="pager-btn" id="prevBtn" onclick="changePage(-1)" disabled><span class="pb-arrow">‹</span><span class="pb-lbl">Back</span></button>
+      <div class="pager-dots" id="pagerDots"></div>
+      <button class="pager-btn" id="nextBtn" onclick="changePage(1)"><span class="pb-lbl">Next</span><span class="pb-arrow">›</span></button>
+    </nav>
+  </div>
+</div>
+
+<!-- MEMORIES — alternating left/right video layout, date only in caption -->
+<div id="memories-section">
+  <div class="mem-header">
+    <button class="mem-back-btn" onclick="closeMemories()">← Back to Our Story</button>
+    <div class="mem-eyebrow">our video memories</div>
+    <h2>Our <span>Moments</span></h2>
+    <p class="mem-sub">every memory we made together ✦</p>
+  </div>
+
+  <div class="mem-stage">
+
+    <!-- MEM PAGE 1 -->
+    <div class="mem-pg" id="mem-pg-1">
+      <div class="vid-stack">
+
+        <div class="vc">
+          <div class="vc-vid" onclick="toggleVid(this)">
+            <video src="vids/school1.mp4" playsinline preload="none" loop></video>
+            <div class="vid-play-overlay"><div class="vid-play-btn">▶</div></div>
+          </div>
+          <div class="vc-caption">
+            <div class="vc-caption-date">Month Day, Year</div>
+          </div>
+        </div>
+
+        <div class="vc">
+          <div class="vc-vid" onclick="toggleVid(this)">
+            <video src="vids/edit.mp4" playsinline preload="none" loop></video>
+            <div class="vid-play-overlay"><div class="vid-play-btn">▶</div></div>
+          </div>
+          <div class="vc-caption">
+            <div class="vc-caption-date">Month Day, Year</div>
+          </div>
+        </div>
+
+        <div class="vc">
+          <div class="vc-vid" onclick="toggleVid(this)">
+            <video src="vids/bagyo.mp4" playsinline preload="none" loop></video>
+            <div class="vid-play-overlay"><div class="vid-play-btn">▶</div></div>
+          </div>
+          <div class="vc-caption">
+            <div class="vc-caption-date">Month Day, Year</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- MEM PAGE 2 -->
+    <div class="mem-pg" id="mem-pg-2">
+      <div class="vid-stack">
+
+        <div class="vc">
+          <div class="vc-vid" onclick="toggleVid(this)">
+            <video src="vids/flower.mp4" playsinline preload="none" loop></video>
+            <div class="vid-play-overlay"><div class="vid-play-btn">▶</div></div>
+          </div>
+          <div class="vc-caption">
+            <div class="vc-caption-date">Month Day, Year</div>
+          </div>
+        </div>
+
+        <div class="vc">
+          <div class="vc-vid" onclick="toggleVid(this)">
+            <video src="vids/flower2.mp4" playsinline preload="none" loop></video>
+            <div class="vid-play-overlay"><div class="vid-play-btn">▶</div></div>
+          </div>
+          <div class="vc-caption">
+            <div class="vc-caption-date">Month Day, Year</div>
+          </div>
+        </div>
+
+        <div class="vc">
+          <div class="vc-vid" onclick="toggleVid(this)">
+            <video src="vids/dance.mp4" playsinline preload="none" loop></video>
+            <div class="vid-play-overlay"><div class="vid-play-btn">▶</div></div>
+          </div>
+          <div class="vc-caption">
+            <div class="vc-caption-date">Month Day, Year</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- MEM PAGE 3 -->
+    <div class="mem-pg" id="mem-pg-3">
+      <div class="vid-stack">
+
+        <div class="vc">
+          <div class="vc-vid" onclick="toggleVid(this)">
+            <video src="vids/booth1.mp4" playsinline preload="none" loop></video>
+            <div class="vid-play-overlay"><div class="vid-play-btn">▶</div></div>
+          </div>
+          <div class="vc-caption">
+            <div class="vc-caption-date">Month Day, Year</div>
+          </div>
+        </div>
+
+        <div class="vc">
+          <div class="vc-vid" onclick="toggleVid(this)">
+            <video src="vids/house.mov" playsinline preload="none" loop></video>
+            <div class="vid-play-overlay"><div class="vid-play-btn">▶</div></div>
+          </div>
+          <div class="vc-caption">
+            <div class="vc-caption-date">Month Day, Year</div>
+          </div>
+        </div>
+
+        <div class="vc">
+          <div class="vc-vid" onclick="toggleVid(this)">
+            <video src="vids/ewan1.mp4" playsinline preload="none" loop></video>
+            <div class="vid-play-overlay"><div class="vid-play-btn">▶</div></div>
+          </div>
+          <div class="vc-caption">
+            <div class="vc-caption-date">Month Day, Year</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- MEM PAGE 4 -->
+    <div class="mem-pg" id="mem-pg-4">
+      <div class="vid-stack">
+
+        <div class="vc">
+          <div class="vc-vid" onclick="toggleVid(this)">
+            <video src="vids/cookie.mov" playsinline preload="none" loop></video>
+            <div class="vid-play-overlay"><div class="vid-play-btn">▶</div></div>
+          </div>
+          <div class="vc-caption">
+            <div class="vc-caption-date">Month Day, Year</div>
+          </div>
+        </div>
+
+        <div class="vc">
+          <div class="vc-vid" onclick="toggleVid(this)">
+            <video src="vids/tric.mp4" playsinline preload="none" loop></video>
+            <div class="vid-play-overlay"><div class="vid-play-btn">▶</div></div>
+          </div>
+          <div class="vc-caption">
+            <div class="vc-caption-date">Month Day, Year</div>
+          </div>
+        </div>
+
+        <div class="vc">
+          <div class="vc-vid" onclick="toggleVid(this)">
+            <video src="vids/bagyoo.mp4" playsinline preload="none" loop></video>
+            <div class="vid-play-overlay"><div class="vid-play-btn">▶</div></div>
+          </div>
+          <div class="vc-caption">
+            <div class="vc-caption-date">Month Day, Year</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- MEM PAGE 5 -->
+    <div class="mem-pg" id="mem-pg-5">
+      <div class="vid-stack">
+
+        <div class="vc">
+          <div class="vc-vid" onclick="toggleVid(this)">
+            <video src="vids/ilog1.mp4" playsinline preload="none" loop></video>
+            <div class="vid-play-overlay"><div class="vid-play-btn">▶</div></div>
+          </div>
+          <div class="vc-caption">
+            <div class="vc-caption-date">Month Day, Year</div>
+          </div>
+        </div>
+
+        <div class="vc">
+          <div class="vc-vid" onclick="toggleVid(this)">
+            <video src="vids/vlog.mp4" playsinline preload="none" loop></video>
+            <div class="vid-play-overlay"><div class="vid-play-btn">▶</div></div>
+          </div>
+          <div class="vc-caption">
+            <div class="vc-caption-date">Month Day, Year</div>
+          </div>
+        </div>
+
+        <div class="vc">
+          <div class="vc-vid" onclick="toggleVid(this)">
+            <video src="vids/ridebat.mov" playsinline preload="none" loop></video>
+            <div class="vid-play-overlay"><div class="vid-play-btn">▶</div></div>
+          </div>
+          <div class="vc-caption">
+            <div class="vc-caption-date">Month Day, Year</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- MEM PAGE 6 -->
+    <div class="mem-pg" id="mem-pg-6">
+      <div class="vid-stack">
+
+        <div class="vc">
+          <div class="vc-vid" onclick="toggleVid(this)">
+            <video src="vids/trc1.mov" playsinline preload="none" loop></video>
+            <div class="vid-play-overlay"><div class="vid-play-btn">▶</div></div>
+          </div>
+          <div class="vc-caption">
+            <div class="vc-caption-date">Month Day, Year</div>
+          </div>
+        </div>
+
+        <div class="vc">
+          <div class="vc-vid" onclick="toggleVid(this)">
+            <video src="vids/sam.mov" playsinline preload="none" loop></video>
+            <div class="vid-play-overlay"><div class="vid-play-btn">▶</div></div>
+          </div>
+          <div class="vc-caption">
+            <div class="vc-caption-date">Month Day, Year</div>
+          </div>
+        </div>
+
+        <div class="vc">
+          <div class="vc-vid" onclick="toggleVid(this)">
+            <video src="vids/booth.mp4" playsinline preload="none" loop></video>
+            <div class="vid-play-overlay"><div class="vid-play-btn">▶</div></div>
+          </div>
+          <div class="vc-caption">
+            <div class="vc-caption-date">Month Day, Year</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <nav class="mem-pager">
+      <button class="mem-pager-btn" id="memPrevBtn" onclick="changeMemPage(-1)" disabled><span class="pb-arrow">‹</span><span class="pb-lbl">Back</span></button>
+      <div class="mem-dots" id="memDots"></div>
+      <button class="mem-pager-btn" id="memNextBtn" onclick="changeMemPage(1)"><span class="pb-lbl">Next</span><span class="pb-arrow">›</span></button>
+    </nav>
+  </div>
+</div>
+
+<!-- MUSIC PILL -->
+<div class="music-pill" id="musicPill">
+  <button class="mp-btn" onclick="toggleMusic()"><span id="mpIcon">▶</span></button>
+  <div class="mp-info"><div class="mp-song">Swear It Again</div><div class="mp-artist">Westlife</div></div>
+  <div class="mp-bars" id="mpBars"><b></b><b></b><b></b><b></b><b></b></div>
+</div>
+
+<!-- VIDEO MODAL -->
+<div id="videoModal" class="modal-overlay" onclick="closeVideoModal(event)">
+  <div class="modal-box">
+    <div class="video-close-row">
+      <span class="video-title">The Story of Us</span>
+      <button class="modal-close" style="position:static" onclick="closeVideoModal()">✕</button>
+    </div>
+    <div class="video-wrap">
+      <video id="myVideo" controls playsinline preload="none">
+        <source src="vids/timeline.mp4" type="video/mp4">
+      </video>
+    </div>
+  </div>
+</div>
+
+<!-- SURPRISE MODAL -->
+<div id="surpriseModal" class="modal-overlay" onclick="closeModal('surpriseModal',event)">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal('surpriseModal')">✕</button>
+    <div class="surprise-confetti-wrap" id="surpriseConfetti"></div>
+    <span class="surprise-icon-big">🎂</span>
+    <h2 class="modal-title">Happy Birthday, Ashley! 💜</h2>
+    <p class="countdown-since" id="cdSince">Together since ...</p>
+    <div class="countdown-grid">
+      <div class="cd-unit"><span class="cd-num" id="cdDays">0</span><span class="cd-label">Days</span></div>
+      <div class="cd-unit"><span class="cd-num" id="cdHrs">0</span><span class="cd-label">Hours</span></div>
+      <div class="cd-unit"><span class="cd-num" id="cdMins">0</span><span class="cd-label">Minutes</span></div>
+      <div class="cd-unit"><span class="cd-num" id="cdSecs">0</span><span class="cd-label">Seconds</span></div>
+    </div>
+    <p class="countdown-msg">Every second with you is a gift. Here's to every moment we've shared — and to all the ones still to come. 💗</p>
+  </div>
+</div>
+
+<button class="go-top" id="goTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+<script src="script.js"></script>
+</body>
+</html>

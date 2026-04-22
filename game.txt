@@ -1,0 +1,5 @@
+open cmd bday gift folder
+http://localhost:8080
+http://192.168.1.49:8080
+
+python -m http.server 8080
